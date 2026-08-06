@@ -1,0 +1,33 @@
+# Mapa de conceptos
+
+[[◀️ Anterior](./00-learning-roadmap.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./02-glossary.md)]
+
+El mapa responde a la pregunta: **¿dónde busco este concepto?**
+
+## Conceptos cubiertos
+
+| Concepto | Dónde buscarlo |
+| --- | --- |
+| Configuración del proyecto | [10-foundations/00-project-setup.md](../10-foundations/00-project-setup.md) |
+| FastAPI | [10-foundations/01-fastapi.md](../10-foundations/01-fastapi.md) |
+| ASGI | [10-foundations/02-asgi.md](../10-foundations/02-asgi.md) |
+| Uvicorn | [10-foundations/03-uvicorn.md](../10-foundations/03-uvicorn.md) |
+| OpenAPI / Swagger | [10-foundations/04-openapi.md](../10-foundations/04-openapi.md) |
+| Ciclo de vida de una petición | [10-foundations/05-request-lifecycle.md](../10-foundations/05-request-lifecycle.md) |
+| HTTP / API | [20-http/00-http.md](../20-http/00-http.md) |
+| Rutas (Ruta vs URL) | [20-http/01-routing.md](../20-http/01-routing.md) |
+| Endpoints | [20-http/02-endpoints.md](../20-http/02-endpoints.md) |
+| Request | [20-http/03-request.md](../20-http/03-request.md) |
+| Response y serialización | [20-http/04-response.md](../20-http/04-response.md) |
+| Comandos | [90-reference/commands.md](../90-reference/commands.md) |
+| Estructura del proyecto | [90-reference/project-structure.md](../90-reference/project-structure.md) |
+
+## Dominios pendientes
+
+Estas carpetas se irán llenando conforme se aprendan los conceptos:
+
+- 30-validation
+- 40-database
+- 50-authentication
+- 60-testing
+- 70-security

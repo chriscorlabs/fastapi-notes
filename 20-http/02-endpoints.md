@@ -1,0 +1,51 @@
+# Endpoints
+
+[[◀️ Anterior](./01-routing.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./03-request.md)]
+
+## ¿Qué es?
+
+Un endpoint es la combinación de un método HTTP y una ruta, asociada a una función Python que se ejecuta cuando llega una petición que coincide.
+
+## ¿Por qué existe?
+
+Es la unidad básica de la API: cada recurso o acción del negocio se expone como un endpoint.
+
+## ¿Cómo funciona?
+
+El decorador `@app.get()` hace dos cosas:
+
+1. Declara el método (GET) y la ruta (`"/"`).
+2. Asocia la función decorada a esa combinación.
+
+FastAPI guarda esa asociación en su router interno. Cuando llega una petición, compara método + ruta contra los endpoints registrados y ejecuta la función que coincide.
+
+```python
+@app.get("/")
+def root():
+    return {"message": "Hola Barbería API"}
+```
+
+Registra `GET /` → función `root`.
+
+## Ejemplo
+
+| Código | Endpoint registrado |
+| --- | --- |
+| `@app.get("/")` | `GET /` |
+| `@app.get("/health")` | `GET /health` |
+
+## Notas
+
+- El decorador convierte la función en un manejador de esa ruta y método.
+- FastAPI decide qué función ejecutar comparando método + ruta de la petición con los endpoints registrados.
+
+## Errores comunes
+
+- Definir la función sin decorador: no se registra ningún endpoint y la ruta no existe.
+- Creer que la ruta sola basta: sin el método HTTP no hay coincidencia.
+
+## Conceptos relacionados
+
+- [Rutas](01-routing.md)
+- [Request](03-request.md)
+- [Ciclo de vida de una petición](../10-foundations/05-request-lifecycle.md)

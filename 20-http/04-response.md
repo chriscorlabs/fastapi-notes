@@ -1,0 +1,64 @@
+# Response
+
+[[◀️ Anterior](./03-request.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../90-reference/commands.md)]
+
+## ¿Qué es?
+
+La respuesta HTTP que el cliente recibe. El cliente nunca ve el objeto Python que devuelve la función: ve su versión serializada en JSON.
+
+## ¿Por qué existe?
+
+HTTP intercambia texto. JSON es el formato que permite al cliente consumir los datos de forma estructurada.
+
+## ¿Cómo funciona?
+
+1. La función devuelve un objeto Python: `dict`, `list`, `str`, `int` o `bool`.
+2. FastAPI lo serializa automáticamente a JSON.
+3. Lo envuelve en un HTTP Response con el contenido y el status code (200 por defecto).
+
+Serialización automática de tipos básicos:
+
+| Objeto Python | Resultado JSON |
+| --- | --- |
+| `dict` | objeto `{...}` |
+| `list` | arreglo `[...]` |
+| `str` | string |
+| `int` | number |
+| `bool` | `true` / `false` |
+
+## Ejemplo
+
+```python
+@app.get("/")
+def root():
+    return {"message": "Hola Barbería API"}
+```
+
+- En Python: la función devuelve un `dict`.
+- En el cliente: `{"message": "Hola Barbería API"}` con status 200.
+
+Error de Python vs error del framework:
+
+```python
+return ok      # NameError: `ok` no está definido → excepción de Python
+return "ok"    # str válido → respuesta 200 con "ok"
+```
+
+- **Error de Python**: ocurre al ejecutar tu código (traceback en la terminal). No es una respuesta diseñada por el framework.
+- **Error del framework**: la petición no se procesa correctamente y FastAPI responde con un status de error.
+
+## Notas
+
+- FastAPI decide el Content-Type JSON y el status code 200 por defecto.
+- La serialización es automática para tipos básicos; para modelos (Pydantic) se verá en el módulo de validación.
+
+## Errores comunes
+
+- Pensar que `return` entrega JSON directamente: entrega objetos Python que FastAPI serializa.
+- Confundir un error de Python (traceback) con una respuesta de error HTTP del framework.
+
+## Conceptos relacionados
+
+- [Request](03-request.md)
+- [Endpoints](02-endpoints.md)
+- [Ciclo de vida de una petición](../10-foundations/05-request-lifecycle.md)

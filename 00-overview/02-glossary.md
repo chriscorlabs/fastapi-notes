@@ -1,0 +1,20 @@
+# Glosario
+
+[[◀️ Anterior](./01-concepts-map.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./03-resources.md)]
+
+Definiciones cortas. Para profundizar en un término, seguir el enlace.
+
+- **API** — Interfaz que permite a un cliente comunicarse con un sistema sin entrar en su implementación interna.
+- **HTTP** — Protocolo de comunicación basado en peticiones y respuestas sobre el que funciona la API. Ver [HTTP](../20-http/00-http.md).
+- **JSON** — Formato de intercambio de datos usado en las respuestas de la API.
+- **FastAPI** — Framework ASGI de Python para construir APIs con anotaciones de tipos. Ver [FastAPI](../10-foundations/01-fastapi.md).
+- **ASGI** — Especificación que define cómo una aplicación Python se comunica con un servidor web, soportando código síncrono y asíncrono. Ver [ASGI](../10-foundations/02-asgi.md).
+- **WSGI** — Predecesor síncrono de ASGI.
+- **Uvicorn** — Servidor ASGI que escucha conexiones y entrega las peticiones a la aplicación. Ver [Uvicorn](../10-foundations/03-uvicorn.md).
+- **OpenAPI** — Especificación que describe una API; FastAPI la genera automáticamente desde el código. Ver [OpenAPI](../10-foundations/04-openapi.md).
+- **Swagger UI** — Interfaz interactiva que renderiza el esquema OpenAPI en `/docs`.
+- **Entorno virtual** — Aislamiento de las dependencias de Python por proyecto.
+- **Endpoint** — Ruta + método HTTP de una API. Ver [Endpoints](../20-http/02-endpoints.md).
+- **Ruta (Route)** — Parte de la URL que identifica el recurso dentro del servidor. Ver [Rutas](../20-http/01-routing.md).
+- **Serialización** — Conversión de un objeto Python a JSON que hace FastAPI antes de responder.
+- **Request / Response** — Petición enviada por el cliente y respuesta devuelta por el servidor.
