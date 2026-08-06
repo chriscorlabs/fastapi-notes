@@ -40,4 +40,4 @@ notes/
 
 - Contenido en español; nombres de carpetas y archivos en inglés (kebab-case).
 - Carpetas con prefijo numérico para preservar el orden.
-- Cada documento sigue la plantilla estándar de secciones.
+- Los documentos parten de la plantilla estándar (`¿Qué es?`, `¿Cómo funciona?`, `Ejemplo`, `Notas`, `Errores comunes`), pero la plantilla se adapta al concepto: si el concepto pide una tabla, un diagrama o comparaciones, eso va primero.

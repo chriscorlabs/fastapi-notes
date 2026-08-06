@@ -17,7 +17,17 @@ El decorador `@app.get()` hace dos cosas:
 1. Declara el método (GET) y la ruta (`"/"`).
 2. Asocia la función decorada a esa combinación.
 
-FastAPI guarda esa asociación en su router interno. Cuando llega una petición, compara método + ruta contra los endpoints registrados y ejecuta la función que coincide.
+```
+Método + Ruta
+      ↓
+    Router
+      ↓
+Función Python
+```
+
+FastAPI guarda esa asociación en su router interno.
+
+Cuando llega una petición, compara método + ruta contra los endpoints registrados. Si coincide, ejecuta la función.
 
 ```python
 @app.get("/")
@@ -26,6 +36,17 @@ def root():
 ```
 
 Registra `GET /` → función `root`.
+
+FastAPI serializa automáticamente el `dict` a JSON: el cliente recibe `{"message": "Hola Barbería API"}`.
+
+## Comparaciones
+
+### Ruta ≠ Endpoint
+
+- **Ruta**: solo identifica el recurso. Ejemplo: `/clients/1`.
+- **Endpoint**: añade el método y la función. Ejemplo: `GET /clients/1` → `get_client()`.
+
+Dos peticiones con la misma ruta pero distinto método no son el mismo endpoint.
 
 ## Ejemplo
 

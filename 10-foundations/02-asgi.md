@@ -37,7 +37,15 @@ WSGI, al ser síncrono, no cubre esas necesidades. ASGI nace para soportarlas.
 
 ## ¿Cómo funciona?
 
-ASGI define la interfaz de comunicación entre el servidor web (por ejemplo Uvicorn) y la aplicación Python (por ejemplo FastAPI). El servidor abre un puerto, escucha las peticiones HTTP entrantes y entrega cada una a la aplicación mediante ASGI; la aplicación procesa y devuelve la respuesta.
+ASGI define la interfaz de comunicación entre el servidor web (por ejemplo Uvicorn) y la aplicación Python (por ejemplo FastAPI).
+
+```
+Uvicorn (servidor)
+      ↓  ASGI
+FastAPI (aplicación)
+```
+
+El servidor abre un puerto y escucha las peticiones HTTP entrantes. Entrega cada una a la aplicación mediante ASGI. La aplicación procesa y devuelve la respuesta.
 
 ---
 

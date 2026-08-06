@@ -10,7 +10,9 @@ HTTP (HyperText Transfer Protocol) es el protocolo de comunicación sobre el que
 
 ## ¿Por qué existe?
 
-Define un lenguaje común entre cliente y servidor: cómo se pide un recurso y cómo se responde. Gracias a esto, el cliente no necesita conocer la implementación interna del sistema, solo la interfaz (la API).
+Define un lenguaje común entre cliente y servidor: cómo se pide un recurso y cómo se responde.
+
+Gracias a esto, el cliente no necesita conocer la implementación interna del sistema. Solo necesita la interfaz: la API.
 
 ---
 

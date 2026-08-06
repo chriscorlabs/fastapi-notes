@@ -21,7 +21,9 @@ FastAPI ya trae todo eso preparado.
 
 ## ¿Por qué existe?
 
-Para eliminar el trabajo repetitivo de escribir desde cero lo que toda API necesita: enrutamiento, validación, parseo de JSON, manejo de errores y documentación. Al declarar los tipos de Python, FastAPI genera automáticamente validación y documentación interactiva, permitiendo centrarse en la lógica del negocio.
+Para eliminar el trabajo repetitivo de escribir desde cero lo que toda API necesita: enrutamiento, validación, parseo de JSON, manejo de errores y documentación.
+
+Al declarar los tipos de Python, FastAPI genera automáticamente validación y documentación interactiva. Así te centras en la lógica del negocio.
 
 ---
 

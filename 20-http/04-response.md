@@ -12,6 +12,14 @@ HTTP intercambia texto. JSON es el formato que permite al cliente consumir los d
 
 ## ¿Cómo funciona?
 
+```
+dict de Python
+      ↓
+     JSON
+      ↓
+HTTP Response
+```
+
 1. La función devuelve un objeto Python: `dict`, `list`, `str`, `int` o `bool`.
 2. FastAPI lo serializa automáticamente a JSON.
 3. Lo envuelve en un HTTP Response con el contenido y el status code (200 por defecto).
@@ -49,6 +57,7 @@ return "ok"    # str válido → respuesta 200 con "ok"
 
 ## Notas
 
+- `dict` ≠ JSON: el `dict` vive en Python, el JSON vive en el cable. FastAPI es el traductor.
 - FastAPI decide el Content-Type JSON y el status code 200 por defecto.
 - La serialización es automática para tipos básicos; para modelos (Pydantic) se verá en el módulo de validación.
 
