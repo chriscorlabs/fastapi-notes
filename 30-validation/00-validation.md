@@ -1,6 +1,6 @@
 # Validación
 
-[[◀️ Anterior](../20-http/06-query-parameters.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../90-reference/commands.md)]
+[[◀️ Anterior](../20-http/07-request-body.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./01-pydantic.md)]
 
 ## ¿Qué es?
 
@@ -48,8 +48,7 @@ def get_booking(booking_id: int):
 
 - El desarrollador define el tipo; FastAPI lo usa para validar y convertir.
 - La validación ocurre antes de tu código: la función solo recibe datos válidos.
-- El mecanismo aplica a todos los datos de entrada, no solo a los path parameters: los [query parameters](../20-http/06-query-parameters.md) se convierten y validan igual con su type hint (por ejemplo, `page: int` convierte `?page=2` a entero).
-- Este mecanismo, potenciado por Pydantic, validará también los cuerpos de petición en módulos posteriores.
+- El mecanismo aplica a todos los datos de entrada: los [query parameters](../20-http/06-query-parameters.md) se convierten y validan con su type hint (por ejemplo, `page: int` convierte `?page=2` a entero), y los [cuerpos de petición](../20-http/07-request-body.md) se validan contra un modelo de Pydantic. Ver [Validación del Request Body](02-request-body-validation.md).
 
 ## Errores comunes
 
@@ -61,4 +60,6 @@ def get_booking(booking_id: int):
 
 - [Path Parameters](../20-http/05-path-parameters.md)
 - [Endpoints](../20-http/02-endpoints.md)
+- [Pydantic](01-pydantic.md)
+- [Validación del Request Body](02-request-body-validation.md)
 - [OpenAPI](../10-foundations/04-openapi.md)

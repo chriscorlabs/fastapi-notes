@@ -30,7 +30,7 @@ Para cada endpoint registrado, la documentación muestra su método, ruta, pará
 ## Notas
 
 - La documentación no se escribe: se declara. Las anotaciones de tipos de las funciones definen los esquemas.
-- Con modelos de Pydantic (módulo de validación) los esquemas se vuelven mucho más ricos.
+- Con modelos de Pydantic, Swagger genera automáticamente un editor JSON para el body de cada endpoint, construido a partir del esquema del modelo. Ver [Pydantic](../30-validation/01-pydantic.md).
 - Swagger UI es una herramienta clave durante desarrollo y pruebas.
 
 ## Errores comunes

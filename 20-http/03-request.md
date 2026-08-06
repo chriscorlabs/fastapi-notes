@@ -17,9 +17,10 @@ Una petición HTTP se compone de:
 - **Método HTTP**: la acción (GET, POST, PUT, DELETE...).
 - **Ruta**: el recurso al que se dirige. La ruta puede incluir partes variables (path parameters), como `/bookings/{booking_id}`.
 - **Query Parameters**: datos que viajan en la URL tras `?`, para filtrar, ordenar o paginar (`/bookings?date=2026-08-06`).
-- Cabeceras (headers) y cuerpo (body): se añaden en módulos posteriores.
+- **Request Body**: bloque de datos (JSON) que transporta la representación completa de un recurso, usado por POST, PUT o PATCH. Ver [Request Body](07-request-body.md).
+- Cabeceras (headers): se añaden en módulos posteriores.
 
-Por ahora las peticiones usan método + ruta; la ruta puede incluir path parameters y la URL puede añadir query parameters.
+Por ahora las peticiones cubren método + ruta, query parameters y request body; quedan las cabeceras (headers) para módulos posteriores.
 
 ## Ejemplo
 
@@ -27,14 +28,15 @@ Por ahora las peticiones usan método + ruta; la ruta puede incluir path paramet
 GET /bookings
 GET /bookings/1
 GET /bookings?status=confirmed
+POST /clients
 ```
 
-El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto (`/bookings/1`) o una lista filtrada (`/bookings?status=confirmed`).
+El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto (`/bookings/1`) o una lista filtrada (`/bookings?status=confirmed`); con POST crea un recurso enviando sus datos en el body.
 
 ## Notas
 
 - El método es parte esencial de la petición: `GET /` y `POST /` no son la misma petición.
-- Los [path parameters](05-path-parameters.md) son valores variables dentro de la ruta; los [query parameters](06-query-parameters.md) viajan en la URL, tras `?`, sin alterar la ruta.
+- Los [path parameters](05-path-parameters.md) son valores variables dentro de la ruta; los [query parameters](06-query-parameters.md) viajan en la URL, tras `?`, sin alterar la ruta; el [request body](07-request-body.md) viaja dentro de la petición.
 
 ## Errores comunes
 
@@ -48,4 +50,5 @@ El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto 
 - [Endpoints](02-endpoints.md)
 - [Path Parameters](05-path-parameters.md)
 - [Query Parameters](06-query-parameters.md)
+- [Request Body](07-request-body.md)
 - [Response](04-response.md)

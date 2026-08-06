@@ -1,6 +1,6 @@
 # Query Parameters
 
-[[◀️ Anterior](./05-path-parameters.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../30-validation/00-validation.md)]
+[[◀️ Anterior](./05-path-parameters.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./07-request-body.md)]
 
 ## ¿Qué es?
 

@@ -18,6 +18,8 @@ Definiciones cortas. Para profundizar en un término, seguir el enlace.
 - **Ruta (Route)** — Parte de la URL que identifica el recurso dentro del servidor. Ver [Rutas](../20-http/01-routing.md).
 - **Path Parameter** — Parte variable de la ruta que identifica un recurso concreto, como `/bookings/{booking_id}`. Ver [Path Parameters](../20-http/05-path-parameters.md).
 - **Query Parameter** — Dato que viaja en la URL tras `?` para filtrar, ordenar o paginar, sin formar parte de la ruta. Ver [Query Parameters](../20-http/06-query-parameters.md).
+- **Request Body** — Bloque de datos (JSON) que viaja dentro de la petición con la representación completa de un recurso. Ver [Request Body](../20-http/07-request-body.md).
+- **Pydantic** — Librería de validación de datos que FastAPI usa internamente; define la estructura esperada mediante clases basadas en `BaseModel`. Ver [Pydantic](../30-validation/01-pydantic.md).
 - **Type hint** — Anotación de tipos de Python (por ejemplo `booking_id: int`) que FastAPI usa para validar, convertir y documentar. Ver [Path Parameters](../20-http/05-path-parameters.md) y [Validación](../30-validation/00-validation.md).
 - **Serialización** — Conversión de un objeto Python a JSON que hace FastAPI antes de responder.
 - **Request / Response** — Petición enviada por el cliente y respuesta devuelta por el servidor.
