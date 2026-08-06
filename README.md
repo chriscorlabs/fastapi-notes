@@ -17,7 +17,6 @@ Cada documento responde una pregunta concreta y puede leerse de forma independie
 ## Estructura
 
 ```
-notes/
 ├── 00-overview/         Plan de aprendizaje y navegación
 ├── 10-foundations/      Conceptos base del stack (FastAPI, ASGI, Uvicorn)
 ├── 20-http/             Protocolo HTTP y peticiones
@@ -31,10 +30,10 @@ notes/
 
 ## Cómo usar
 
-- **Aprender**: seguir el [00-learning-roadmap.md](notes/00-overview/00-learning-roadmap.md).
-- **Consultar**: el [mapa de conceptos](notes/00-overview/01-concepts-map.md) indica dónde buscar cada concepto.
-- **Glosario**: [términos](notes/00-overview/02-glossary.md) con definiciones cortas.
-- **Recursos**: [enlaces oficiales](notes/00-overview/03-resources.md).
+- **Aprender**: seguir el [00-learning-roadmap.md](00-overview/00-learning-roadmap.md).
+- **Consultar**: el [mapa de conceptos](00-overview/01-concepts-map.md) indica dónde buscar cada concepto.
+- **Glosario**: [términos](00-overview/02-glossary.md) con definiciones cortas.
+- **Recursos**: [enlaces oficiales](00-overview/03-resources.md).
 
 ## Convenciones
 
