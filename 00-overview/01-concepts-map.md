@@ -20,6 +20,7 @@ El mapa responde a la pregunta: **¿dónde busco este concepto?**
 | Request | [20-http/03-request.md](../20-http/03-request.md) |
 | Response y serialización | [20-http/04-response.md](../20-http/04-response.md) |
 | Path Parameters | [20-http/05-path-parameters.md](../20-http/05-path-parameters.md) |
+| Query Parameters | [20-http/06-query-parameters.md](../20-http/06-query-parameters.md) |
 | Validación (type hints) | [30-validation/00-validation.md](../30-validation/00-validation.md) |
 | Comandos | [90-reference/commands.md](../90-reference/commands.md) |
 | Estructura del proyecto | [90-reference/project-structure.md](../90-reference/project-structure.md) |

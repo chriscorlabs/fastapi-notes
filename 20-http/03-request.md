@@ -16,23 +16,25 @@ Una petición HTTP se compone de:
 
 - **Método HTTP**: la acción (GET, POST, PUT, DELETE...).
 - **Ruta**: el recurso al que se dirige. La ruta puede incluir partes variables (path parameters), como `/bookings/{booking_id}`.
+- **Query Parameters**: datos que viajan en la URL tras `?`, para filtrar, ordenar o paginar (`/bookings?date=2026-08-06`).
 - Cabeceras (headers) y cuerpo (body): se añaden en módulos posteriores.
 
-Por ahora las peticiones usan método + ruta; los path parameters ya forman parte de la ruta.
+Por ahora las peticiones usan método + ruta; la ruta puede incluir path parameters y la URL puede añadir query parameters.
 
 ## Ejemplo
 
 ```
 GET /bookings
 GET /bookings/1
+GET /bookings?status=confirmed
 ```
 
-El cliente pide con GET la ruta `/bookings` (la lista de reservas) o un recurso concreto `/bookings/1`.
+El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto (`/bookings/1`) o una lista filtrada (`/bookings?status=confirmed`).
 
 ## Notas
 
 - El método es parte esencial de la petición: `GET /` y `POST /` no son la misma petición.
-- Los [path parameters](05-path-parameters.md) son valores variables dentro de la ruta; los query parameters se verán más adelante.
+- Los [path parameters](05-path-parameters.md) son valores variables dentro de la ruta; los [query parameters](06-query-parameters.md) viajan en la URL, tras `?`, sin alterar la ruta.
 
 ## Errores comunes
 
@@ -45,4 +47,5 @@ El cliente pide con GET la ruta `/bookings` (la lista de reservas) o un recurso 
 - [Rutas](01-routing.md)
 - [Endpoints](02-endpoints.md)
 - [Path Parameters](05-path-parameters.md)
+- [Query Parameters](06-query-parameters.md)
 - [Response](04-response.md)

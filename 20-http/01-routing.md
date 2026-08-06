@@ -21,6 +21,7 @@ http://127.0.0.1:8000/clients/1
 
 - **URL**: la dirección completa (scheme + host + puerto + ruta).
 - **Ruta**: solo la parte que identifica el recurso (`/clients/1`).
+- **Query Parameters**: datos tras `?` (`/clients?status=active`). Son parte de la URL, no de la ruta: la ruta no cambia al añadirlos. Ver [Query Parameters](06-query-parameters.md).
 
 En FastAPI la ruta se declara en el decorador:
 
@@ -53,4 +54,5 @@ Aquí la ruta es `/health`, combinada con el método GET.
 
 - [HTTP](00-http.md)
 - [Endpoints](02-endpoints.md)
+- [Path Parameters](05-path-parameters.md)
 - [Ciclo de vida de una petición](../10-foundations/05-request-lifecycle.md)
