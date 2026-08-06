@@ -19,6 +19,8 @@ El mapa responde a la pregunta: **¿dónde busco este concepto?**
 | Endpoints | [20-http/02-endpoints.md](../20-http/02-endpoints.md) |
 | Request | [20-http/03-request.md](../20-http/03-request.md) |
 | Response y serialización | [20-http/04-response.md](../20-http/04-response.md) |
+| Path Parameters | [20-http/05-path-parameters.md](../20-http/05-path-parameters.md) |
+| Validación (type hints) | [30-validation/00-validation.md](../30-validation/00-validation.md) |
 | Comandos | [90-reference/commands.md](../90-reference/commands.md) |
 | Estructura del proyecto | [90-reference/project-structure.md](../90-reference/project-structure.md) |
 
@@ -26,7 +28,6 @@ El mapa responde a la pregunta: **¿dónde busco este concepto?**
 
 Estas carpetas se irán llenando conforme se aprendan los conceptos:
 
-- 30-validation
 - 40-database
 - 50-authentication
 - 60-testing

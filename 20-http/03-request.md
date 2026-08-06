@@ -15,23 +15,24 @@ Es la forma en que el cliente comunica qué recurso quiere y con qué intención
 Una petición HTTP se compone de:
 
 - **Método HTTP**: la acción (GET, POST, PUT, DELETE...).
-- **Ruta**: el recurso al que se dirige.
+- **Ruta**: el recurso al que se dirige. La ruta puede incluir partes variables (path parameters), como `/bookings/{booking_id}`.
 - Cabeceras (headers) y cuerpo (body): se añaden en módulos posteriores.
 
-En este módulo las peticiones solo usan método + ruta.
+Por ahora las peticiones usan método + ruta; los path parameters ya forman parte de la ruta.
 
 ## Ejemplo
 
 ```
 GET /bookings
+GET /bookings/1
 ```
 
-El cliente pide con GET la ruta `/bookings` (la lista de reservas).
+El cliente pide con GET la ruta `/bookings` (la lista de reservas) o un recurso concreto `/bookings/1`.
 
 ## Notas
 
 - El método es parte esencial de la petición: `GET /` y `POST /` no son la misma petición.
-- Los path parameters y query parameters se ven en el módulo 2.
+- Los [path parameters](05-path-parameters.md) son valores variables dentro de la ruta; los query parameters se verán más adelante.
 
 ## Errores comunes
 
@@ -43,4 +44,5 @@ El cliente pide con GET la ruta `/bookings` (la lista de reservas).
 - [HTTP](00-http.md)
 - [Rutas](01-routing.md)
 - [Endpoints](02-endpoints.md)
+- [Path Parameters](05-path-parameters.md)
 - [Response](04-response.md)

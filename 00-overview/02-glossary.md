@@ -16,5 +16,7 @@ Definiciones cortas. Para profundizar en un término, seguir el enlace.
 - **Entorno virtual** — Aislamiento de las dependencias de Python por proyecto.
 - **Endpoint** — Ruta + método HTTP de una API. Ver [Endpoints](../20-http/02-endpoints.md).
 - **Ruta (Route)** — Parte de la URL que identifica el recurso dentro del servidor. Ver [Rutas](../20-http/01-routing.md).
+- **Path Parameter** — Parte variable de la ruta que identifica un recurso concreto, como `/bookings/{booking_id}`. Ver [Path Parameters](../20-http/05-path-parameters.md).
+- **Type hint** — Anotación de tipos de Python (por ejemplo `booking_id: int`) que FastAPI usa para validar, convertir y documentar. Ver [Path Parameters](../20-http/05-path-parameters.md) y [Validación](../30-validation/00-validation.md).
 - **Serialización** — Conversión de un objeto Python a JSON que hace FastAPI antes de responder.
 - **Request / Response** — Petición enviada por el cliente y respuesta devuelta por el servidor.

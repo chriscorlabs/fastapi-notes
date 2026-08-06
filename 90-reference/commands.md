@@ -1,6 +1,6 @@
 # Comandos
 
-[[◀️ Anterior](../20-http/04-response.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./project-structure.md)]
+[[◀️ Anterior](../30-validation/00-validation.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./project-structure.md)]
 
 Referencia rápida de los comandos generales del proyecto.
 

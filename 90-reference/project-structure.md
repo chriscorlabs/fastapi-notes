@@ -25,7 +25,7 @@ barbershop-api/
 - `.gitignore` — archivos que no se versionan (como `.venv`).
 - `.venv/` — entorno virtual (no se versiona).
 
-La base de conocimiento se organiza en `notes/` por dominios:
+La base de conocimiento se organiza por dominios:
 
 - `00-overview` — roadmap, mapa de conceptos, glosario, recursos.
 - `10-foundations` — conceptos base del stack.

@@ -1,6 +1,6 @@
 # Response
 
-[[◀️ Anterior](./03-request.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../90-reference/commands.md)]
+[[◀️ Anterior](./03-request.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./05-path-parameters.md)]
 
 ## ¿Qué es?
 
