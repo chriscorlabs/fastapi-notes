@@ -59,6 +59,8 @@ Dos peticiones con la misma ruta pero distinto método no son el mismo endpoint.
 
 - El decorador convierte la función en un manejador de esa ruta y método.
 - FastAPI decide qué función ejecutar comparando método + ruta de la petición con los endpoints registrados.
+- La misma ruta puede registrar varios endpoints, uno por método: `GET /bookings/{booking_id}` y `DELETE /bookings/{booking_id}` son distintos (ver [REST y recursos](08-rest.md)).
+- Si la ruta existe pero no hay operación registrada para el método recibido, FastAPI responde HTTP 405 Method Not Allowed.
 
 ## Errores comunes
 
@@ -69,4 +71,5 @@ Dos peticiones con la misma ruta pero distinto método no son el mismo endpoint.
 
 - [Rutas](01-routing.md)
 - [Request](03-request.md)
+- [REST y recursos](08-rest.md)
 - [Ciclo de vida de una petición](../10-foundations/05-request-lifecycle.md)

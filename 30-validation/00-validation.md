@@ -1,6 +1,6 @@
 # Validación
 
-[[◀️ Anterior](../20-http/07-request-body.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./01-pydantic.md)]
+[[◀️ Anterior](../20-http/08-rest.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./01-pydantic.md)]
 
 ## ¿Qué es?
 
@@ -49,6 +49,7 @@ def get_booking(booking_id: int):
 - El desarrollador define el tipo; FastAPI lo usa para validar y convertir.
 - La validación ocurre antes de tu código: la función solo recibe datos válidos.
 - El mecanismo aplica a todos los datos de entrada: los [query parameters](../20-http/06-query-parameters.md) se convierten y validan con su type hint (por ejemplo, `page: int` convierte `?page=2` a entero), y los [cuerpos de petición](../20-http/07-request-body.md) se validan contra un modelo de Pydantic. Ver [Validación del Request Body](02-request-body-validation.md).
+- Validar el tipo no comprueba que el recurso exista: `booking_id: int` acepta `99`, pero puede que no haya ninguna reserva con ese índice. La existencia se resuelve contra el almacenamiento (persistencia en módulos posteriores). Ver [REST y recursos](../20-http/08-rest.md).
 
 ## Errores comunes
 

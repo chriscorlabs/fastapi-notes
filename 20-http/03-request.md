@@ -36,6 +36,8 @@ El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto 
 ## Notas
 
 - El método es parte esencial de la petición: `GET /` y `POST /` no son la misma petición.
+- La URL no contiene el método HTTP: `http://.../bookings` no dice si es GET o POST. Método y ruta son componentes separados de la petición.
+- El navegador, al navegar directamente a una URL, envía normalmente una petición GET.
 - Los [path parameters](05-path-parameters.md) son valores variables dentro de la ruta; los [query parameters](06-query-parameters.md) viajan en la URL, tras `?`, sin alterar la ruta; el [request body](07-request-body.md) viaja dentro de la petición.
 
 ## Errores comunes
@@ -51,4 +53,5 @@ El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto 
 - [Path Parameters](05-path-parameters.md)
 - [Query Parameters](06-query-parameters.md)
 - [Request Body](07-request-body.md)
+- [REST y recursos](08-rest.md)
 - [Response](04-response.md)

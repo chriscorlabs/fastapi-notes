@@ -20,6 +20,8 @@ Definiciones cortas. Para profundizar en un término, seguir el enlace.
 - **Query Parameter** — Dato que viaja en la URL tras `?` para filtrar, ordenar o paginar, sin formar parte de la ruta. Ver [Query Parameters](../20-http/06-query-parameters.md).
 - **Request Body** — Bloque de datos (JSON) que viaja dentro de la petición con la representación completa de un recurso. Ver [Request Body](../20-http/07-request-body.md).
 - **Pydantic** — Librería de validación de datos que FastAPI usa internamente; define la estructura esperada mediante clases basadas en `BaseModel`. Ver [Pydantic](../30-validation/01-pydantic.md).
+- **REST** — Estilo de diseño de APIs en el que el recurso se nombra en la ruta y la acción se expresa con el método HTTP. Ver [REST y recursos](../20-http/08-rest.md).
+- **CRUD** — Las cuatro operaciones básicas sobre un recurso: Create (POST), Read (GET), Update (PUT), Delete (DELETE).
 - **Type hint** — Anotación de tipos de Python (por ejemplo `booking_id: int`) que FastAPI usa para validar, convertir y documentar. Ver [Path Parameters](../20-http/05-path-parameters.md) y [Validación](../30-validation/00-validation.md).
 - **Serialización** — Conversión de un objeto Python a JSON que hace FastAPI antes de responder.
 - **Request / Response** — Petición enviada por el cliente y respuesta devuelta por el servidor.

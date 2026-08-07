@@ -1,6 +1,6 @@
 # Request Body
 
-[[◀️ Anterior](./06-query-parameters.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../30-validation/00-validation.md)]
+[[◀️ Anterior](./06-query-parameters.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./08-rest.md)]
 
 ## ¿Qué es?
 
