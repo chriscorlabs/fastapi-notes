@@ -1,6 +1,6 @@
 # Roadmap - FastAPI Backend (Proyecto Barbería API)
 
-[[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./01-concepts-map.md)]
+[[🔼 Inicio](../README.md)] [[Siguiente ▶️](./01-concepts-map.md)]
 
 ## Objetivo
 

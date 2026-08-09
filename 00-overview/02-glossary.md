@@ -1,6 +1,6 @@
 # Glosario
 
-[[◀️ Anterior](./01-concepts-map.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./03-resources.md)]
+[[◀️ Anterior](./01-concepts-map.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./03-resources.md)]
 
 Definiciones cortas. Para profundizar en un término, seguir el enlace.
 

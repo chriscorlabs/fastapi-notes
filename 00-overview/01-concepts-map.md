@@ -1,6 +1,6 @@
 # Mapa de conceptos
 
-[[◀️ Anterior](./00-learning-roadmap.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./02-glossary.md)]
+[[◀️ Anterior](./00-learning-roadmap.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./02-glossary.md)]
 
 El mapa responde a la pregunta: **¿dónde busco este concepto?**
 

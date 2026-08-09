@@ -1,6 +1,6 @@
 # Uvicorn
 
-[[◀️ Anterior](./02-asgi.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./04-openapi.md)]
+[[◀️ Anterior](./02-asgi.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./04-openapi.md)]
 
 ## ¿Qué es?
 

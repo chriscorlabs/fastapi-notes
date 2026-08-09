@@ -1,6 +1,6 @@
 # Ciclo de vida de una petición
 
-[[◀️ Anterior](./04-openapi.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../20-http/00-http.md)]
+[[◀️ Anterior](./04-openapi.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../20-http/00-http.md)]
 
 ## ¿Qué es?
 

@@ -1,6 +1,6 @@
 # OpenAPI
 
-[[◀️ Anterior](./03-uvicorn.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./05-request-lifecycle.md)]
+[[◀️ Anterior](./03-uvicorn.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./05-request-lifecycle.md)]
 
 ## ¿Qué es?
 

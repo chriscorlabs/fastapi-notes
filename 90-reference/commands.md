@@ -1,6 +1,6 @@
 # Comandos
 
-[[◀️ Anterior](../30-validation/02-request-body-validation.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./project-structure.md)]
+[[◀️ Anterior](../30-validation/02-request-body-validation.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./project-structure.md)]
 
 Referencia rápida de los comandos generales del proyecto.
 

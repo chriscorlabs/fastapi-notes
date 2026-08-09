@@ -1,6 +1,6 @@
 # Configuración del proyecto
 
-[[◀️ Anterior](../00-overview/03-resources.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./01-fastapi.md)]
+[[◀️ Anterior](../00-overview/03-resources.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./01-fastapi.md)]
 
 ## ¿Qué es?
 

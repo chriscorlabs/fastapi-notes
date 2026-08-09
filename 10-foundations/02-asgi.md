@@ -1,6 +1,6 @@
 # ASGI
 
-[[◀️ Anterior](./01-fastapi.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./03-uvicorn.md)]
+[[◀️ Anterior](./01-fastapi.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./03-uvicorn.md)]
 
 ## ¿Qué es?
 

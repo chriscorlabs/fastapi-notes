@@ -1,6 +1,6 @@
 # Pydantic
 
-[[◀️ Anterior](./00-validation.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./02-request-body-validation.md)]
+[[◀️ Anterior](./00-validation.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./02-request-body-validation.md)]
 
 ## ¿Qué es?
 

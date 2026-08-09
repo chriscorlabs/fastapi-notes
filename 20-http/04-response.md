@@ -1,6 +1,6 @@
 # Response
 
-[[◀️ Anterior](./03-request.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./05-path-parameters.md)]
+[[◀️ Anterior](./03-request.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./05-path-parameters.md)]
 
 ## ¿Qué es?
 
@@ -23,6 +23,15 @@ HTTP Response
 1. La función devuelve un objeto Python: `dict`, `list`, `str`, `int` o `bool`.
 2. FastAPI lo serializa automáticamente a JSON.
 3. Lo envuelve en un HTTP Response con el contenido y el status code (200 por defecto).
+
+**¿Quién hace qué?**
+
+- **Tu función**: devuelve un objeto Python (`dict`, `list`, `str`, ...).
+- **FastAPI**: elige el status code (200 por defecto) y el Content-Type JSON, y convierte el objeto a datos compatibles con JSON.
+- **Starlette**: materializa el HTTP Response (`JSONResponse`) que transporta el cuerpo.
+- **Uvicorn**: escribe la respuesta como bytes HTTP en el cable.
+
+Cuando la función devuelve un modelo de Pydantic en lugar de un `dict`, FastAPI lo serializa igual (ver [Pydantic](../30-validation/01-pydantic.md)).
 
 Serialización automática de tipos básicos:
 

@@ -1,6 +1,6 @@
 # Validación
 
-[[◀️ Anterior](../20-http/08-rest.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./01-pydantic.md)]
+[[◀️ Anterior](../20-http/08-rest.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./01-pydantic.md)]
 
 ## ¿Qué es?
 

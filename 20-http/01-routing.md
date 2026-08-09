@@ -1,6 +1,6 @@
 # Rutas
 
-[[◀️ Anterior](./00-http.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./02-endpoints.md)]
+[[◀️ Anterior](./00-http.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./02-endpoints.md)]
 
 ## ¿Qué es?
 

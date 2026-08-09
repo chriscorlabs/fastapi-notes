@@ -1,6 +1,6 @@
 # REST y recursos
 
-[[◀️ Anterior](./07-request-body.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../30-validation/00-validation.md)]
+[[◀️ Anterior](./07-request-body.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../30-validation/00-validation.md)]
 
 ## ¿Qué es un recurso?
 

@@ -1,6 +1,6 @@
 # Endpoints
 
-[[◀️ Anterior](./01-routing.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./03-request.md)]
+[[◀️ Anterior](./01-routing.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./03-request.md)]
 
 ## ¿Qué es?
 
@@ -25,9 +25,9 @@ Método + Ruta
 Función Python
 ```
 
-FastAPI guarda esa asociación en su router interno.
+FastAPI guarda esa asociación en su router interno: el enrutador de Starlette que FastAPI integra.
 
-Cuando llega una petición, compara método + ruta contra los endpoints registrados. Si coincide, ejecuta la función.
+Cuando llega una petición, el Router compara método + ruta contra los endpoints registrados. Si coincide, ejecuta la función.
 
 ```python
 @app.get("/")
@@ -37,7 +37,7 @@ def root():
 
 Registra `GET /` → función `root`.
 
-FastAPI serializa automáticamente el `dict` a JSON: el cliente recibe `{"message": "Hola Barbería API"}`.
+Qué hace FastAPI con lo que la función devuelve se ve en [Response](04-response.md).
 
 ## Comparaciones
 

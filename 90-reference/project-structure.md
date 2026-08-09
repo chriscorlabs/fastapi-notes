@@ -1,6 +1,6 @@
 # Estructura del proyecto
 
-[[◀️ Anterior](./commands.md)] [[🔼 Inicio](../../README.md)]
+[[◀️ Anterior](./commands.md)] [[🔼 Inicio](../README.md)]
 
 ## ¿Qué es?
 

@@ -1,6 +1,6 @@
 # Recursos
 
-[[◀️ Anterior](./02-glossary.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](../10-foundations/00-project-setup.md)]
+[[◀️ Anterior](./02-glossary.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../10-foundations/00-project-setup.md)]
 
 Enlaces de referencia. Solo documentación oficial.
 

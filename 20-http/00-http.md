@@ -1,6 +1,6 @@
 # HTTP
 
-[[◀️ Anterior](../10-foundations/05-request-lifecycle.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./01-routing.md)]
+[[◀️ Anterior](../10-foundations/05-request-lifecycle.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./01-routing.md)]
 
 ## ¿Qué es?
 

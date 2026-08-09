@@ -1,6 +1,6 @@
 # FastAPI
 
-[[◀️ Anterior](./00-project-setup.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./02-asgi.md)]
+[[◀️ Anterior](./00-project-setup.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./02-asgi.md)]
 
 ## ¿Qué es?
 

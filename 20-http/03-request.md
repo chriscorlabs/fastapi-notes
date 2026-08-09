@@ -1,6 +1,6 @@
 # Request
 
-[[◀️ Anterior](./02-endpoints.md)] [[🔼 Inicio](../../README.md)] [[Siguiente ▶️](./04-response.md)]
+[[◀️ Anterior](./02-endpoints.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./04-response.md)]
 
 ## ¿Qué es?
 
