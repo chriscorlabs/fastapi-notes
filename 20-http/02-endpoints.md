@@ -4,30 +4,39 @@
 
 ## ¿Qué es?
 
-Un endpoint es la combinación de un método HTTP y una ruta, asociada a una función Python que se ejecuta cuando llega una petición que coincide.
+El endpoint es la función Python que la aplicación ejecuta cuando una petición HTTP coincide con una ruta y un método determinados. El routing es el mecanismo que decide esa coincidencia (ver [Rutas](01-routing.md)); el endpoint es el código que se ejecuta al coincidir.
 
 ## ¿Por qué existe?
 
-Es la unidad básica de la API: cada recurso o acción del negocio se expone como un endpoint.
+Es la pieza que conecta la petición HTTP con la lógica del negocio: sin un endpoint, una petición coincidente no tendría nada que ejecutar.
+
+## Ruta ≠ Endpoint
+
+- **Ruta**: la regla de coincidencia (método + patrón de path). Responde a "¿cuándo se ejecuta?".
+- **Endpoint**: la función que la aplicación ejecuta. Responde a "¿qué hace la aplicación?".
+
+```
+Regla (ruta)        →  ¿coincide la petición?  →  el cuándo
+Función (endpoint)  →  código que se ejecuta   →  el qué
+```
+
+No son sinónimos: la ruta decide, el endpoint ejecuta.
+
+## ¿Qué información entra y sale?
+
+- **Entra**: la petición HTTP (método, path, query, body...).
+- **Sale**: el objeto Python que devuelve la función (`dict`, `list`, `str`...). Ese valor aún no es la respuesta HTTP: FastAPI lo convierte (ver [Response](04-response.md)).
+
+## ¿Quién hace qué?
+
+- **HTTP**: entrega la petición y sus características (método, path...). HTTP no sabe qué código ejecutar.
+- **FastAPI**: usa esas características para decidir qué endpoint ejecutar y le entrega los datos de la petición (ver [Request](03-request.md)).
+- **El endpoint (tu función)**: ejecuta la lógica del negocio.
+- **Python**: ejecuta la función.
 
 ## ¿Cómo funciona?
 
-El decorador `@app.get()` hace dos cosas:
-
-1. Declara el método (GET) y la ruta (`"/"`).
-2. Asocia la función decorada a esa combinación.
-
-```
-Método + Ruta
-      ↓
-    Router
-      ↓
-Función Python
-```
-
-FastAPI guarda esa asociación en su router interno: el enrutador de Starlette que FastAPI integra.
-
-Cuando llega una petición, el Router compara método + ruta contra los endpoints registrados. Si coincide, ejecuta la función.
+El decorador asocia la función con una regla:
 
 ```python
 @app.get("/")
@@ -35,41 +44,44 @@ def root():
     return {"message": "Hola Barbería API"}
 ```
 
-Registra `GET /` → función `root`.
+1. `@app.get("/")` registra en el Router una regla: método GET + path `/`.
+2. Cuando una petición coincide, el Router entrega el control a la función `root`.
+3. `root` se ejecuta y devuelve `{"message": "Hola Barbería API"}`.
 
-Qué hace FastAPI con lo que la función devuelve se ve en [Response](04-response.md).
-
-## Comparaciones
-
-### Ruta ≠ Endpoint
-
-- **Ruta**: solo identifica el recurso. Ejemplo: `/clients/1`.
-- **Endpoint**: añade el método y la función. Ejemplo: `GET /clients/1` → `get_client()`.
-
-Dos peticiones con la misma ruta pero distinto método no son el mismo endpoint.
+```
+GET /  →  ruta (regla de coincidencia)  →  endpoint (root)  →  valor de retorno
+```
 
 ## Ejemplo
 
-| Código | Endpoint registrado |
-| --- | --- |
-| `@app.get("/")` | `GET /` |
-| `@app.get("/health")` | `GET /health` |
+| Código | Regla registrada | Endpoint (función) |
+| --- | --- | --- |
+| `@app.get("/")` | `GET /` | `root()` |
+| `@app.get("/health")` | `GET /health` | `health()` |
+
+La misma ruta puede tener varios endpoints, uno por método:
+
+| Código | Regla registrada | Endpoint (función) |
+| --- | --- | --- |
+| `@app.get("/bookings/{booking_id}")` | `GET /bookings/{booking_id}` | `get_booking()` |
+| `@app.delete("/bookings/{booking_id}")` | `DELETE /bookings/{booking_id}` | `delete_booking()` |
 
 ## Notas
 
-- El decorador convierte la función en un manejador de esa ruta y método.
-- FastAPI decide qué función ejecutar comparando método + ruta de la petición con los endpoints registrados.
-- La misma ruta puede registrar varios endpoints, uno por método: `GET /bookings/{booking_id}` y `DELETE /bookings/{booking_id}` son distintos (ver [REST y recursos](08-rest.md)).
-- Si la ruta existe pero no hay operación registrada para el método recibido, FastAPI responde HTTP 405 Method Not Allowed.
+- El endpoint no es un concepto de HTTP: HTTP describe la petición; FastAPI traduce esas características en la decisión de ejecutar código.
+- Si el path coincide pero no hay endpoint para ese método, el routing responde HTTP 405 (la regla existe, la operación no). Ver [REST y recursos](08-rest.md).
+- Si no coincide ninguna ruta, responde 404.
 
 ## Errores comunes
 
-- Definir la función sin decorador: no se registra ningún endpoint y la ruta no existe.
-- Creer que la ruta sola basta: sin el método HTTP no hay coincidencia.
+- Tratar ruta y endpoint como sinónimos: la ruta es la regla, el endpoint es la función.
+- Pensar que el endpoint es la URL: la URL pertenece al cliente; el endpoint es el código del servidor.
+- Creer que HTTP decide qué código ejecutar: HTTP solo describe la petición.
 
 ## Conceptos relacionados
 
 - [Rutas](01-routing.md)
 - [Request](03-request.md)
+- [Response](04-response.md)
 - [REST y recursos](08-rest.md)
 - [Ciclo de vida de una petición](../10-foundations/05-request-lifecycle.md)

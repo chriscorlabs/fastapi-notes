@@ -4,46 +4,71 @@
 
 ## ¿Qué es?
 
-La petición (request) que el cliente envía al servidor para solicitar un recurso.
+La petición (request) es el conjunto de datos que el cliente envía al servidor para solicitar o modificar un recurso. Es un objeto de HTTP: método, path, query parameters, cabeceras (headers), cookies y body.
 
 ## ¿Por qué existe?
 
-Es la forma en que el cliente comunica qué recurso quiere y con qué intención.
+Es la información de entrada del servidor. Para que el endpoint (la función que se ejecuta, ver [Endpoints](02-endpoints.md)) pueda trabajar, cada pieza de la petición debe llegar al código Python.
 
-## ¿Cómo funciona?
+## ¿Cómo llega la información de la petición al código Python?
 
-Una petición HTTP se compone de:
+HTTP entrega la petición completa al servidor; FastAPI la descompone y entrega cada pieza al endpoint a través de los parámetros de la función. El endpoint no recibe "la petición" como caja: recibe los datos ya extraídos, según lo que declare en su firma.
 
-- **Método HTTP**: la acción (GET, POST, PUT, DELETE...).
-- **Ruta**: el recurso al que se dirige. La ruta puede incluir partes variables (path parameters), como `/bookings/{booking_id}`.
-- **Query Parameters**: datos que viajan en la URL tras `?`, para filtrar, ordenar o paginar (`/bookings?date=2026-08-06`).
-- **Request Body**: bloque de datos (JSON) que transporta la representación completa de un recurso, usado por POST, PUT o PATCH. Ver [Request Body](07-request-body.md).
-- Cabeceras (headers): se añaden en módulos posteriores.
+```
+HTTP Request (método, path, query, headers, cookies, body)
+        ↓
+FastAPI lee la petición y extrae cada dato
+        ↓
+los entrega como argumentos del endpoint
+        ↓
+el endpoint (tu función) los usa
+```
 
-Por ahora las peticiones cubren método + ruta, query parameters y request body; quedan las cabeceras (headers) para módulos posteriores.
+## ¿Qué dato va a dónde?
+
+FastAPI decide el origen de cada parámetro por cómo lo declaras en la función:
+
+| Dato de la petición | Dónde viaja (HTTP) | Cómo lo recibes (FastAPI) | Archivo |
+| --- | --- | --- | --- |
+| Path | en la URL, después del host | argumento con el mismo nombre del patrón: `/bookings/{booking_id}` → `booking_id: int` | [Path Parameters](05-path-parameters.md) |
+| Query | en la URL, tras `?` | argumento que no aparece en la ruta: `page: int` | [Query Parameters](06-query-parameters.md) |
+| Body | dentro de la petición (JSON) | parámetro cuyo tipo es un modelo Pydantic | [Request Body](07-request-body.md) |
+| Headers | en la petición | módulo posterior | — |
+| Cookies | en la petición | módulo posterior | — |
 
 ## Ejemplo
 
 ```
-GET /bookings
-GET /bookings/1
-GET /bookings?status=confirmed
-POST /clients
+POST /clients?referral=web
+
+{ "name": "Juan", "phone": "123" }
 ```
 
-El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto (`/bookings/1`) o una lista filtrada (`/bookings?status=confirmed`); con POST crea un recurso enviando sus datos en el body.
+- **HTTP**: método POST, path `/clients`, query `referral=web`, body con los datos del cliente.
+- **FastAPI**: extrae `referral` del query y los datos del body.
+- **El endpoint**: recibe esos valores como argumentos.
+
+```python
+@app.post("/clients")
+def create_client(client: Client, referral: str | None = None):
+    return {"cliente_creado": client.name, "referral": referral}
+```
+
+- `client` viene del body (su tipo es el modelo `Client`, ver [Request Body](07-request-body.md)).
+- `referral` viene del query (argumento que no aparece en la ruta).
 
 ## Notas
 
-- El método es parte esencial de la petición: `GET /` y `POST /` no son la misma petición.
-- La URL no contiene el método HTTP: `http://.../bookings` no dice si es GET o POST. Método y ruta son componentes separados de la petición.
-- El navegador, al navegar directamente a una URL, envía normalmente una petición GET.
-- Los [path parameters](05-path-parameters.md) son valores variables dentro de la ruta; los [query parameters](06-query-parameters.md) viajan en la URL, tras `?`, sin alterar la ruta; el [request body](07-request-body.md) viaja dentro de la petición.
+- HTTP define la petición; FastAPI define cómo acceder a ella desde Python.
+- El endpoint recibe datos ya extraídos y convertidos, no la petición cruda.
+- Todos los datos llegan como texto; el type hint le dice a FastAPI cómo convertirlos y validarlos antes de ejecutar la función (ver [Validación](../30-validation/00-validation.md)).
+- Headers y cookies existen en HTTP, pero acceder a ellos se verá en módulos posteriores.
 
 ## Errores comunes
 
-- Confundir la petición con la respuesta.
-- Olvidar el método HTTP y quedarse solo con la ruta.
+- Creer que el endpoint recibe la petición completa y la parsea a mano.
+- Confundir el origen de un dato: dónde se lee depende de cómo se declara el parámetro (¿está en la ruta? ¿es un modelo?).
+- Pensar que los datos llegan con su tipo: llegan como texto y el type hint los convierte.
 
 ## Conceptos relacionados
 
@@ -53,5 +78,5 @@ El cliente pide con GET la lista de reservas (`/bookings`), un recurso concreto 
 - [Path Parameters](05-path-parameters.md)
 - [Query Parameters](06-query-parameters.md)
 - [Request Body](07-request-body.md)
-- [REST y recursos](08-rest.md)
 - [Response](04-response.md)
+- [Validación](../30-validation/00-validation.md)

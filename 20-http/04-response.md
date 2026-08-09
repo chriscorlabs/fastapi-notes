@@ -4,30 +4,31 @@
 
 ## ¿Qué es?
 
-La respuesta HTTP que el cliente recibe. El cliente nunca ve el objeto Python que devuelve la función: ve su versión serializada en JSON.
+La respuesta HTTP que el cliente recibe. Es el resultado del endpoint (un objeto Python, ver [Endpoints](02-endpoints.md)) después de que FastAPI lo serializa y lo empaqueta en un HTTP Response.
 
 ## ¿Por qué existe?
 
-HTTP intercambia texto. JSON es el formato que permite al cliente consumir los datos de forma estructurada.
+El cliente no puede consumir un objeto Python directamente: HTTP intercambia texto. Ese paso de objeto Python a respuesta HTTP es lo que hace posible que el cliente reciba los datos.
 
-## ¿Cómo funciona?
+## ¿Cómo se convierte el resultado del endpoint en una respuesta HTTP?
 
 ```
-dict de Python
-      ↓
-     JSON
-      ↓
+valor de retorno (objeto Python)
+        ↓
+FastAPI (serialización y manejo de la respuesta)
+        ↓
 HTTP Response
 ```
 
 1. La función devuelve un objeto Python: `dict`, `list`, `str`, `int` o `bool`.
-2. FastAPI lo serializa automáticamente a JSON.
-3. Lo envuelve en un HTTP Response con el contenido y el status code (200 por defecto).
+2. FastAPI elige el status code (200 por defecto) y el Content-Type JSON, y serializa el objeto a JSON.
+3. Starlette materializa el HTTP Response (`JSONResponse`) que transporta el cuerpo.
+4. Uvicorn escribe la respuesta como bytes HTTP en el cable.
 
-**¿Quién hace qué?**
+## ¿Quién hace qué?
 
-- **Tu función**: devuelve un objeto Python (`dict`, `list`, `str`, ...).
-- **FastAPI**: elige el status code (200 por defecto) y el Content-Type JSON, y convierte el objeto a datos compatibles con JSON.
+- **Tu función (endpoint)**: devuelve un objeto Python (`dict`, `list`, `str`, ...). No devuelve la respuesta HTTP.
+- **FastAPI**: elige el status code y el Content-Type JSON, y convierte el objeto a datos compatibles con JSON.
 - **Starlette**: materializa el HTTP Response (`JSONResponse`) que transporta el cuerpo.
 - **Uvicorn**: escribe la respuesta como bytes HTTP en el cable.
 
@@ -73,6 +74,7 @@ return "ok"    # str válido → respuesta 200 con "ok"
 ## Errores comunes
 
 - Pensar que `return` entrega JSON directamente: entrega objetos Python que FastAPI serializa.
+- Confundir el valor de retorno (objeto Python) con la respuesta HTTP que recibe el cliente.
 - Confundir un error de Python (traceback) con una respuesta de error HTTP del framework.
 
 ## Conceptos relacionados
