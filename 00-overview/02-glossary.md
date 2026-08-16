@@ -24,4 +24,8 @@ Definiciones cortas. Para profundizar en un término, seguir el enlace.
 - **CRUD** — Las cuatro operaciones básicas sobre un recurso: Create (POST), Read (GET), Update (PUT), Delete (DELETE).
 - **Type hint** — Anotación de tipos de Python (por ejemplo `booking_id: int`) que FastAPI usa para validar, convertir y documentar. Ver [Path Parameters](../20-http/05-path-parameters.md) y [Validación](../30-validation/00-validation.md).
 - **Serialización** — Conversión de un objeto Python a JSON que hace FastAPI antes de responder.
+- **Status code** — Número de tres dígitos que informa del resultado de la petición. Ver [Status codes HTTP](../20-http/09-status-codes.md).
+- **204 No Content** — Status code de éxito sin body. Ver [204 No Content](../20-http/10-204-no-content.md).
+- **response_model** — Modelo de Pydantic que define el contrato de salida de un endpoint. Ver [response_model](../30-validation/03-response-model.md).
+- **Modelo de respuesta** — Modelo que define la estructura pública que el endpoint expone al cliente. Ver [Modelo interno vs modelo de respuesta](../30-validation/04-internal-model-vs-response-model.md).
 - **Request / Response** — Petición enviada por el cliente y respuesta devuelta por el servidor.

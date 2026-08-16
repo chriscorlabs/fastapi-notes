@@ -1,6 +1,6 @@
 # Validación del Request Body
 
-[[◀️ Anterior](./01-pydantic.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../90-reference/commands.md)]
+[[◀️ Anterior](./01-pydantic.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./03-response-model.md)]
 
 ## ¿Qué es?
 

@@ -242,27 +242,27 @@ DELETE /clients/{id}
 
 ### Módulo 6
 
-#### Reservas
+#### Reservas y modelo de respuesta
 
 **Modelo:** Booking
 
 **Endpoints:**
 
 ```
-GET /bookings
+GET /bookings/{booking_id}
 
 POST /bookings
 
-PATCH /bookings/{id}
-
-DELETE /bookings/{id}
+DELETE /bookings/{booking_id}
 ```
 
 **Aprender:**
 
-- Relaciones
-- Estados
-- Lógica de negocio
+- response_model (contrato de salida)
+- Modelo interno vs modelo de respuesta
+- Validación de la respuesta
+- Serialización
+- Status codes HTTP y 204 No Content
 
 ---
 

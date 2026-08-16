@@ -1,6 +1,6 @@
 # REST y recursos
 
-[[◀️ Anterior](./07-request-body.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../30-validation/00-validation.md)]
+[[◀️ Anterior](./07-request-body.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./09-status-codes.md)]
 
 ## ¿Qué es un recurso?
 
@@ -40,11 +40,11 @@ Un mismo path puede tener varios endpoints si cambia el método HTTP: `GET /book
 
 ## Ejemplo: CRUD con lista en memoria
 
-Mientras se experimenta sin base de datos, una lista de Python sirve como almacenamiento temporal. El modelo `Booking` se define como en [Pydantic](../30-validation/01-pydantic.md): `service: str`, `date: str`.
+Mientras se experimenta sin base de datos, una lista de Python sirve como almacenamiento temporal. El modelo `Booking` se define como en [Pydantic](../30-validation/01-pydantic.md): `client: str`, `service: str`, `date: str`, `time: str`.
 
 ```python
 bookings = [
-    Booking(service="Corte", date="2026-08-07"),
+    Booking(client="Juan", service="Corte", date="2026-08-07", time="14:00"),
 ]
 
 @app.get("/bookings")

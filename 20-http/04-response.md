@@ -32,7 +32,7 @@ HTTP Response
 - **Starlette**: materializa el HTTP Response (`JSONResponse`) que transporta el cuerpo.
 - **Uvicorn**: escribe la respuesta como bytes HTTP en el cable.
 
-Cuando la función devuelve un modelo de Pydantic en lugar de un `dict`, FastAPI lo serializa igual (ver [Pydantic](../30-validation/01-pydantic.md)).
+Cuando la función devuelve un modelo de Pydantic en lugar de un `dict`, FastAPI lo serializa igual (ver [Pydantic](../30-validation/01-pydantic.md)); si además declaras `response_model`, la salida se filtra y valida contra ese modelo antes de serializar (ver [response_model](../30-validation/03-response-model.md)).
 
 Serialización automática de tipos básicos:
 
@@ -69,7 +69,7 @@ return "ok"    # str válido → respuesta 200 con "ok"
 
 - `dict` ≠ JSON: el `dict` vive en Python, el JSON vive en el cable. FastAPI es el traductor.
 - FastAPI decide el Content-Type JSON y el status code 200 por defecto.
-- La serialización es automática para tipos básicos; para modelos (Pydantic) se verá en el módulo de validación.
+- La serialización es automática para tipos básicos; para modelos (Pydantic) y `response_model` ver [response_model](../30-validation/03-response-model.md).
 
 ## Errores comunes
 
@@ -81,4 +81,6 @@ return "ok"    # str válido → respuesta 200 con "ok"
 
 - [Request](03-request.md)
 - [Endpoints](02-endpoints.md)
+- [response_model](../30-validation/03-response-model.md)
+- [Status codes HTTP](./09-status-codes.md)
 - [Ciclo de vida de una petición](../10-foundations/05-request-lifecycle.md)
