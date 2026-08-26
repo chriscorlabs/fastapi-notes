@@ -16,42 +16,28 @@ Para reproducir el entorno de forma consistente y ejecutar la API desde cualquie
 
 ## ¿Cómo funciona?
 
-Se crea un entorno virtual aislado, se instalan FastAPI y Uvicorn, se congelan las dependencias en `requirements.txt`, se define la aplicación en `app/main.py` y se levanta el servidor con Uvicorn.
+Se crea un proyecto con `uv init`, se agregan las dependencias con `uv add`, se define la aplicación en `app/main.py` y se levanta el servidor con `uv run fastapi dev`. uv gestiona automáticamente el entorno virtual (`.venv`), el archivo de proyecto (`pyproject.toml`) y el lockfile (`uv.lock`).
 
 ---
 
 ## Ejemplo
 
-Creación del entorno virtual:
-
-```powershell
-python3 -m venv .venv
-```
-
-Activar el entorno (Linux/macOS):
+Crear el proyecto:
 
 ```bash
-source .venv/bin/activate
-which python3
+uv init --no-readme
 ```
 
-Activar el entorno (Windows PowerShell):
-
-```powershell
-.venv\Scripts\Activate.ps1
-where python
-```
-
-Instalar dependencias:
+Agregar dependencias:
 
 ```bash
-pip install fastapi uvicorn
+uv add "fastapi[standard]"
 ```
 
-Guardar dependencias:
+`fastapi[standard]` incluye Uvicorn, Pydantic y otras dependencias comunes. Si se usa SQLAlchemy:
 
 ```bash
-pip freeze > requirements.txt
+uv add sqlalchemy
 ```
 
 Crear el archivo `app/main.py`:
@@ -70,7 +56,7 @@ def root():
 Ejecutar el proyecto desde la raíz:
 
 ```bash
-uvicorn app.main:app --reload
+uv run fastapi dev
 ```
 
 Verificación: abrir http://127.0.0.1:8000/ y recibir `{"message": "Hola Barbería API"}`. Además, http://127.0.0.1:8000/docs muestra la documentación interactiva (Swagger UI) generada automáticamente por FastAPI.
@@ -80,17 +66,17 @@ Verificación: abrir http://127.0.0.1:8000/ y recibir `{"message": "Hola Barber�
 ## Notas
 
 - No versionar el entorno virtual (`.venv`) ni otros archivos locales: usa `.gitignore`.
-- Congela las dependencias en `requirements.txt` para reproducir el entorno.
-- `--reload` reinicia el servidor automáticamente al detectar cambios; usarlo solo en desarrollo.
+- Las dependencias se definen en `pyproject.toml` y se congelan en `uv.lock`; no hay `requirements.txt`.
+- `uv run fastapi dev` inicia el servidor con hot-reload para desarrollo.
 - La estructura completa del proyecto está en [project-structure.md](../90-reference/project-structure.md) y los comandos consolidados en [commands.md](../90-reference/commands.md).
 
 ---
 
 ## Errores comunes
 
-- Instalar paquetes fuera del entorno virtual.
-- Olvidar activar el entorno antes de instalar o ejecutar.
-- Ejecutar uvicorn desde otra ruta que no sea la raíz del proyecto.
+- Ejecutar comandos uv fuera de la raíz del proyecto (donde está `pyproject.toml`).
+- Ejecutar `fastapi dev` desde otra ruta que no sea la raíz del proyecto.
+- Olvidar incluir `[standard]` al agregar FastAPI (`uv add "fastapi[standard]"`), perdiendo uvicorn y otras dependencias útiles.
 
 ---
 

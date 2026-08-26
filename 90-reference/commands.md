@@ -6,31 +6,35 @@ Referencia rápida de los comandos generales del proyecto.
 
 > Regla: aquí solo van comandos transversales (entorno, dependencias, servidor). Si un comando pertenece exclusivamente a un concepto, vive en su propio documento. Por ejemplo, `alembic revision ...` está en `40-database/alembic.md` y `curl ...` en `60-testing/curl.md`.
 
-## Entorno virtual
+## Proyecto
 
-```powershell
-# Crear
-python3 -m venv .venv
+```bash
+# Crear proyecto
+uv init --no-readme
 
-# Activar (Linux/macOS)
-source .venv/bin/activate
-
-# Activar (Windows PowerShell)
-.venv\Scripts\Activate.ps1
+# Sincronizar dependencias del lockfile
+uv sync
 ```
 
 ## Dependencias
 
 ```bash
-pip install fastapi uvicorn
-pip freeze > requirements.txt
-pip install -r requirements.txt
+# Agregar dependencias
+uv add "fastapi[standard]"
+uv add sqlalchemy
+
+# Eliminar dependencia
+uv remove <paquete>
 ```
 
 ## Servidor
 
 ```bash
-uvicorn app.main:app --reload
+# Desarrollo (con hot-reload)
+uv run fastapi dev
+
+# Producción
+uv run fastapi run
 ```
 
 ## Verificación

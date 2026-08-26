@@ -14,16 +14,20 @@ La organización de archivos y carpetas del proyecto de la API.
 barbershop-api/
 ├── app/
 │   └── main.py
-├── requirements.txt
+├── pyproject.toml
+├── uv.lock
+├── .python-version
 ├── .gitignore
 └── .venv/
 ```
 
 - `app/` — módulo de Python con la aplicación.
 - `app/main.py` — definición de la aplicación (`app = FastAPI()`) y de las rutas.
-- `requirements.txt` — dependencias congeladas del proyecto.
+- `pyproject.toml` — define el proyecto y sus dependencias (gestionado por uv).
+- `uv.lock` — lockfile con las versiones exactas de todas las dependencias.
+- `.python-version` — versión de Python requerida por el proyecto.
 - `.gitignore` — archivos que no se versionan (como `.venv`).
-- `.venv/` — entorno virtual (no se versiona).
+- `.venv/` — entorno virtual creado automáticamente por uv (no se versiona).
 
 La base de conocimiento se organiza por dominios:
 

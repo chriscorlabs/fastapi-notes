@@ -24,4 +24,4 @@ Enlaces de referencia. Solo documentación oficial.
 ## Python
 
 - [Python](https://www.python.org/)
-- [pip](https://pip.pypa.io/)
+- [uv](https://docs.astral.sh/uv/)
