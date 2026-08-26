@@ -26,6 +26,19 @@ Definiciones cortas. Para profundizar en un término, seguir el enlace.
 - **Serialización** — Conversión de un objeto Python a JSON que hace FastAPI antes de responder.
 - **Status code** — Número de tres dígitos que informa del resultado de la petición. Ver [Status codes HTTP](../20-http/09-status-codes.md).
 - **204 No Content** — Status code de éxito sin body. Ver [204 No Content](../20-http/10-204-no-content.md).
+- **HTTPException** — Excepción de FastAPI que se convierte automáticamente en una respuesta HTTP con el status code y detalle indicados. Ver [HTTPException](../20-http/11-http-exception.md).
+- **Refactorización** — Reorganizar código existente para hacerlo más claro o mantenible, sin cambiar su comportamiento externo. Ver [Refactorización](../20-http/12-refactorizacion.md).
+- **ID del recurso** — Identificador único que el servidor asigna a cada recurso, distinto de la posición en una lista o de la URI. Ver [REST y recursos](../20-http/08-rest.md).
+- **Location header** — Header HTTP que indica al cliente la URI del recurso recién creado, típicamente en respuestas 201 Created. Ver [Response](../20-http/04-response.md).
 - **response_model** — Modelo de Pydantic que define el contrato de salida de un endpoint. Ver [response_model](../30-validation/03-response-model.md).
 - **Modelo de respuesta** — Modelo que define la estructura pública que el endpoint expone al cliente. Ver [Modelo interno vs modelo de respuesta](../30-validation/04-internal-model-vs-response-model.md).
 - **Request / Response** — Petición enviada por el cliente y respuesta devuelta por el servidor.
+- **SQLite** — Base de datos embebida que almacena toda la base de datos en un solo archivo, sin necesidad de un servidor externo. Ver [SQLite](../40-database/01-sqlite.md).
+- **Engine** — Objeto de SQLAlchemy que gestiona la conexión con la base de datos a partir de una URL. Ver [Engine](../40-database/02-engine.md).
+- **DeclarativeBase** — Clase base de SQLAlchemy de la que heredan los modelos ORM para representar tablas. Ver [Declarative Base](../40-database/03-declarative-base.md).
+- **Modelo ORM** — Clase Python que representa una tabla de la base de datos, definida heredando de DeclarativeBase. Ver [Modelos ORM vs Pydantic](../40-database/04-orm-models.md).
+- **Session** — Zona de trabajo de SQLAlchemy para leer y modificar registros; se obtiene por petición mediante `get_db()` y `Depends`. Ver [Sessions](../40-database/05-sessions.md).
+- **sessionmaker** — Fábrica de sesiones de SQLAlchemy; no es una sesión, sino una función que crea sesiones. Ver [Sessions](../40-database/05-sessions.md).
+- **create_all** — Método que crea las tablas en la base de datos a partir de los modelos ORM definidos. Ver [Creación de tablas](../40-database/06-table-creation.md).
+- **commit** — Confirma y persiste todos los cambios acumulados en una sesión de SQLAlchemy. Ver [CRUD con SQLAlchemy](../40-database/07-crud-database.md).
+- **refresh** — Recarga un objeto ORM desde la base de datos, actualizando campos como el `id` generado por la primary key. Ver [CRUD con SQLAlchemy](../40-database/07-crud-database.md).

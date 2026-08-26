@@ -1,6 +1,6 @@
 # Validación de la respuesta
 
-[[◀️ Anterior](./04-internal-model-vs-response-model.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../90-reference/commands.md)]
+[[◀️ Anterior](./04-internal-model-vs-response-model.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../40-database/00-database.md)]
 
 ## ¿Qué es?
 
