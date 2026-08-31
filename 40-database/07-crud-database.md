@@ -125,13 +125,13 @@ def delete_booking(
 
 - `db.add()` + `db.commit()` + `db.refresh()` es el patrón para crear: `add` prepara, `commit` guarda, `refresh` recarga el objeto con el `id` generado por la base de datos.
 - Después de `commit()`, el objeto `booking_db` tiene el `id` asignado por la primary key.
-- `refresh()` es necesario porque el `id` lo genera la base de datos, no Python. Sin `refresh`, el objeto en memoria no tiene el `id` real.
+- `refresh()` recarga el objeto desde la base de datos y puede ser útil para disponer de valores generados o actualizados por ella (como el `id`).
 - El `id` ya no se genera con `next_booking_id`: la primary key de la base de datos se encarga.
 
 ## Errores comunes
 
 - Olvidar `db.commit()`: los cambios se pierden al cerrar la sesión.
-- Olvidar `db.refresh()` después de `commit()`: el objeto en memoria no tiene el `id` generado por la base de datos.
+- Olvidar `db.refresh()` después de `commit()`: el objeto en memoria puede no tener los valores más recientes de la base de datos.
 - Creer que `db.add()` guarda inmediatamente: no guarda nada hasta que se ejecuta `commit()`.
 
 ## Conceptos relacionados

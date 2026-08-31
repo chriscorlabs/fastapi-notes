@@ -1,6 +1,6 @@
 # 204 No Content
 
-[[◀️ Anterior](./09-status-codes.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](../30-validation/00-validation.md)]
+[[◀️ Anterior](./09-status-codes.md)] [[🔼 Inicio](../README.md)] [[Siguiente ▶️](./11-http-exception.md)]
 
 ## ¿Qué es?
 

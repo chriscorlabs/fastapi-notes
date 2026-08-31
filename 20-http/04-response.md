@@ -70,6 +70,39 @@ return "ok"    # str válido → respuesta 200 con "ok"
 - `dict` ≠ JSON: el `dict` vive en Python, el JSON vive en el cable. FastAPI es el traductor.
 - FastAPI decide el Content-Type JSON y el status code 200 por defecto.
 - La serialización es automática para tipos básicos; para modelos (Pydantic) y `response_model` ver [response_model](../30-validation/03-response-model.md).
+- Una respuesta HTTP puede incluir headers además del body. Ver [Location header](#location-header).
+
+## Location header
+
+Una respuesta `201 Created` puede incluir el header `Location` para comunicar al cliente dónde se encuentra el recurso recién creado:
+
+```python
+@app.post("/bookings", status_code=201)
+def create_booking(booking: Booking):
+    booking.id = next_booking_id
+    bookings.append(booking)
+    next_booking_id += 1
+
+    response.headers["Location"] = f"/bookings/{booking.id}"
+    return booking
+```
+
+El cliente recibe:
+
+```
+HTTP/1.1 201 Created
+Location: /bookings/7
+Content-Type: application/json
+
+{"id": 7, "client": "Juan", ...}
+```
+
+`Location` y el `id` del JSON cumplen funciones distintas:
+
+- **`id` en el body** — el identificador del recurso, para que el cliente lo use internamente.
+- **`Location` en el header** — la URI mediante la cual la API expone ese recurso, para que el cliente pueda acceder a él directamente.
+
+No son sustitutos: el ID identifica el booking; la URI es la dirección donde vive.
 
 ## Errores comunes
 
@@ -83,4 +116,5 @@ return "ok"    # str válido → respuesta 200 con "ok"
 - [Endpoints](02-endpoints.md)
 - [response_model](../30-validation/03-response-model.md)
 - [Status codes HTTP](./09-status-codes.md)
+- [HTTPException](./11-http-exception.md)
 - [Ciclo de vida de una petición](../10-foundations/05-request-lifecycle.md)

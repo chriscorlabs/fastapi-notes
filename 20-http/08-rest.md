@@ -51,7 +51,7 @@ bookings = [
 def list_bookings():
     return bookings
 
-@app.post("/bookings")
+@app.post("/bookings", status_code=201)
 def create_booking(booking: Booking):
     bookings.append(booking)
     return {"id": len(bookings)}
@@ -65,38 +65,85 @@ def update_booking(booking_id: int, booking: Booking):
     bookings[booking_id - 1] = booking
     return bookings[booking_id - 1]
 
-@app.delete("/bookings/{booking_id}")
+@app.delete("/bookings/{booking_id}", status_code=204)
 def delete_booking(booking_id: int):
-    return bookings.pop(booking_id - 1)
+    bookings.pop(booking_id - 1)
 ```
 
-Aquí `booking_id` NO es un ID real de una entidad persistida: `bookings` es una lista en memoria y el valor recibido se usa como índice (restado 1, porque la lista empieza en 0 y la URL en 1).
+## ID del recurso
+
+Una decisión de diseño inicial es quién asigna el ID y qué representa.
+
+### El problema con usar el índice de la lista
+
+Si usamos `bookings[booking_id]`, el `booking_id` funciona como índice de la lista, no como identificador del recurso:
 
 ```
 booking_id = 1 → bookings[0] → primera reserva
 booking_id = 2 → bookings[1] → segunda reserva
 ```
 
-Cuando veamos persistencia y base de datos, diferenciaremos explícitamente entre:
+Esto produce problemas:
 
-- el path parameter `booking_id`,
-- el índice de una lista en memoria,
-- el ID persistido de una entidad (una columna real en la base de datos).
+```
+GET /bookings/-1   → Python interpreta el índice como el último elemento
+GET /bookings/99   → IndexError cuando el índice no existe
+```
 
-Hasta entonces, no hay una búsqueda por `id`: hay acceso por posición en la lista.
+El ID del recurso no es lo mismo que la posición dentro de una lista:
+
+```
+ID del recurso   ≠   posición dentro de una lista
+```
+
+### El servidor como fuente de verdad
+
+El servidor es quien conoce la identidad del recurso. Por eso el servidor genera un ID propio:
+
+```python
+next_booking_id = 1
+
+@app.post("/bookings", status_code=201)
+def create_booking(booking: Booking):
+    booking.id = next_booking_id
+    bookings.append(booking)
+    next_booking_id += 1
+    return booking
+```
+
+Y la búsqueda se hace por valor del campo `id`, no por posición:
+
+```python
+for booking in bookings:
+    if booking.id == booking_id:
+        return booking
+```
+
+### ID ≠ URI
+
+El ID identifica el recurso internamente. La URI es la dirección mediante la cual la API expone ese recurso al cliente:
+
+```
+ID:       7
+URI:      /bookings/7
+```
+
+El ID va en el body de la respuesta; la URI puede ir en el header `Location`. Ver [Response](./04-response.md).
 
 ## Notas
 
 - La lista en memoria desaparece al detener o reiniciar el proceso. La persistencia real se verá en el módulo de base de datos.
-- Validar que `booking_id` sea `int` no garantiza que el recurso exista: el índice puede no estar en la lista (ver [Validación](../30-validation/00-validation.md)).
+- Validar que `booking_id` sea `int` no garantiza que el recurso exista: el ID puede no corresponder a ningún booking (ver [Validación](../30-validation/00-validation.md)).
 - Un método no registrado para esa ruta responde HTTP 405 Method Not Allowed (ver [Endpoints](02-endpoints.md)).
 - `PUT` combina un path parameter (qué recurso) con un request body (los nuevos datos) (ver [Request Body](07-request-body.md)).
+- `POST` exitoso responde con `201 Created`; `DELETE` exitoso sin contenido responde con `204 No Content`. Ver [Status codes HTTP](./09-status-codes.md).
 
 ## Errores comunes
 
 - Diseñar la acción en la ruta (`/create-booking`) en lugar de usar el método HTTP.
 - Creer que `GET /bookings` y `GET /bookings/{booking_id}` son redundantes: uno pide la colección, el otro un recurso individual.
 - Creer que validar el tipo del parámetro basta para saber que el recurso existe.
+- Usar el índice de una lista como ID del recurso: el índice cambia al insertar o eliminar elementos; el ID no.
 
 ## Conceptos relacionados
 

@@ -43,6 +43,8 @@ El mapa responde a la pregunta: **¿dónde busco este concepto?**
 | Creación de tablas (create_all) | [40-database/06-table-creation.md](../40-database/06-table-creation.md) |
 | CRUD con SQLAlchemy | [40-database/07-crud-database.md](../40-database/07-crud-database.md) |
 | De memoria a base de datos | [40-database/08-memory-to-database.md](../40-database/08-memory-to-database.md) |
+| Los tres modelos de Booking | [40-database/09-booking-models.md](../40-database/09-booking-models.md) |
+| Flujo de Booking en la API | [40-database/10-booking-flow.md](../40-database/10-booking-flow.md) |
 | Comandos | [90-reference/commands.md](../90-reference/commands.md) |
 | Estructura del proyecto | [90-reference/project-structure.md](../90-reference/project-structure.md) |
 

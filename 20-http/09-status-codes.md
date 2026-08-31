@@ -38,13 +38,16 @@ Los códigos se agrupan en familias por el primer dígito:
 
 | Familia | Significado | Códigos que conocemos |
 | --- | --- | --- |
-| 2xx | Éxito | `200 OK`, `204 No Content` |
-| 4xx | El error es del cliente | `422 Unprocessable Entity` |
+| 2xx | Éxito | `200 OK`, `201 Created`, `204 No Content` |
+| 4xx | El error es del cliente | `404 Not Found`, `422 Unprocessable Entity` |
 | 5xx | El error es del servidor | `500 Internal Server Error` |
 
+- `200 OK` — respuesta exitosa con body (por defecto en FastAPI).
+- `201 Created` — recurso creado exitosamente, típicamente tras un `POST`. Ver [REST y recursos](./08-rest.md).
+- `204 No Content` — éxito sin body. Ver [204 No Content](./10-204-no-content.md).
+- `404 Not Found` — el recurso solicitado no existe. Ver [HTTPException](./11-http-exception.md).
 - `422` lo vimos en la [Validación del Request Body](../30-validation/02-request-body-validation.md): los datos de entrada no cumplen el modelo declarado.
-- `500` lo vimos experimentalmente al probar `response_model`: la salida del endpoint no cumplía el contrato declarado.
-- El resto de códigos (400, 404, 401, ...) se estudiarán en módulos posteriores.
+- `500 Internal Server Error` — error inesperado del servidor. Ver [HTTPException](./11-http-exception.md).
 
 ## ¿Cómo funciona en FastAPI?
 
@@ -74,5 +77,7 @@ El status code queda declarado en un solo lugar: el decorador. Ver [204 No Conte
 
 - [Response](./04-response.md)
 - [204 No Content](./10-204-no-content.md)
+- [HTTPException](./11-http-exception.md)
+- [REST y recursos](./08-rest.md)
 - [Endpoints](./02-endpoints.md)
 - [Validación del Request Body](../30-validation/02-request-body-validation.md)
